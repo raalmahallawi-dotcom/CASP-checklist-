@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>CASP Cohort Study Checklist — CEFTOX</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,500;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f2;
+    --surface: #ffffff;
+    --surface2: #f0eeed;
+    --border: rgba(0,0,0,0.07);
+    --border2: rgba(0,0,0,0.12);
+    --text: #2c2a28;
+    --text-muted: #7a7570;
+    --text-dim: #b0ada8;
+    --sage: #5a8a6a;
+    --sage-light: #e8f0eb;
+    --sage-border: rgba(90,138,106,0.3);
+    --mauve: #9a6a7a;
+    --mauve-light: #f2eaed;
+    --mauve-border: rgba(154,106,122,0.3);
+    --silver: #8a8fa0;
+    --silver-light: #eaebf0;
+    --silver-border: rgba(138,143,160,0.3);
+    --yes: #4a7a5a;
+    --yes-bg: #e8f2eb;
+    --yes-border: rgba(74,122,90,0.35);
+    --no: #a04a5a;
+    --no-bg: #f5e8eb;
+    --no-border: rgba(160,74,90,0.35);
+    --cant: #8a7040;
+    --cant-bg: #f5f0e0;
+    --cant-border: rgba(138,112,64,0.35);
+    --radius: 8px;
+    --radius-lg: 14px;
+  }
+
+  * { -webkit-box-sizing: border-box; box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: #f5f4f2;
+    background: var(--bg);
+    color: #2c2a28;
+    color: var(--text);
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: #ffffff;
+    background: var(--surface);
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    border-bottom: 1px solid var(--border);
+    padding: 2.8rem 2rem 2.2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #5a8a6a;
+    color: var(--sage);
+    background: #e8f0eb;
+    background: var(--sage-light);
+    border: 1px solid rgba(90,138,106,0.3);
+    border: 1px solid var(--sage-border);
+    padding: 4px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-weight: 300;
+    font-size: 1.3rem;
+    color: #2c2a28;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: .5rem;
+    letter-spacing: -.01em;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: #5a8a6a;
+    color: var(--sage);
+  }
+  .hero-sub {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-size: 12px;
+    font-style: italic;
+    color: #9a6a7a;
+    color: var(--mauve);
+    margin-top: .4rem;
+    letter-spacing: .04em;
+  }
+  .hero-creator {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: #9a6a7a;
+    color: var(--mauve);
+    margin-top: .6rem;
+    margin-bottom: .2rem;
+  }
+  .hero p {
+    font-size: 12px;
+    color: #b0ada8;
+    color: var(--text-dim);
+    margin-top: .6rem;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* ── META FIELDS ── */
+  .meta-section {
+    background: #ffffff;
+    background: var(--surface);
+    border: 1px solid rgba(0,0,0,0.07);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-top: 3px solid #5a8a6a;
+    border-top: 3px solid var(--sage);
+  }
+  .meta-section h2 {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #7a7570;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+  .meta-grid { display: -webkit-box; display: -ms-flexbox; display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap; gap: 12px; }
+  .meta-grid .field-wrap { -webkit-box-flex: 1; -ms-flex: 1 1 calc(50% - 6px); flex: 1 1 calc(50% - 6px); min-width: 200px; }
+  .meta-grid .full { -webkit-box-flex: 1; -ms-flex: 1 1 100%; flex: 1 1 100%; }
+  .field-label {
+    font-size: 11px;
+    color: #7a7570;
+    color: var(--text-muted);
+    font-family: 'DM Mono', 'Courier New', monospace;
+    letter-spacing: .06em;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    display: block;
+  }
+  input[type="text"], input[type="date"] {
+    width: 100%;
+    background: #f0eeed;
+    background: var(--surface2);
+    border: 1px solid rgba(0,0,0,0.12);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    border-radius: var(--radius);
+    padding: 9px 12px;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: #2c2a28;
+    color: var(--text);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-transition: border-color .2s; transition: border-color .2s;
+  }
+  input[type="text"]:focus, input[type="date"]:focus { border-color: #5a8a6a; border-color: var(--sage); }
+  input[type="date"] { -webkit-appearance: none; appearance: none; }
+  input::-webkit-input-placeholder { color: #b0ada8; }
+  input::-moz-placeholder { color: #b0ada8; }
+  input:-ms-input-placeholder { color: #b0ada8; }
+  input::placeholder { color: #b0ada8; }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    background: #ffffff;
+    background: var(--surface);
+    border: 1px solid rgba(0,0,0,0.07);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.4rem;
+    margin-bottom: 1.8rem;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 16px;
+  }
+  .progress-label { font-family: 'DM Mono', 'Courier New', monospace; font-size: 10px; color: #7a7570; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .progress-bar-bg { -webkit-box-flex: 1; -ms-flex: 1; flex: 1; height: 3px; background: #f0eeed; border-radius: 2px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; width: 0%; background: #5a8a6a; border-radius: 2px; -webkit-transition: width .4s ease; transition: width .4s ease; }
+  .progress-count { font-family: 'DM Mono', 'Courier New', monospace; font-size: 12px; color: #5a8a6a; }
+
+  /* ── SECTION DIVIDER ── */
+  .section-divider {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 12px;
+    margin: 2.2rem 0 1rem;
+  }
+  .section-divider .sec-label {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #9a6a7a;
+    white-space: nowrap;
+    background: #f2eaed;
+    border: 1px solid rgba(154,106,122,0.3);
+    padding: 3px 12px;
+    border-radius: 100px;
+  }
+  .section-divider .sec-title {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-weight: 300;
+    font-size: 15px;
+    color: #7a7570;
+    font-style: italic;
+  }
+  .section-divider::after {
+    content: '';
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    height: 1px;
+    background: rgba(0,0,0,0.07);
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 10px;
+    -webkit-transition: -webkit-box-shadow .2s, border-color .2s;
+    transition: box-shadow .2s, border-color .2s;
+    border-left: 3px solid transparent;
+  }
+  .q-card.answered-yes { border-left-color: #4a7a5a; }
+  .q-card.answered-no { border-left-color: #a04a5a; }
+  .q-card.answered-cant { border-left-color: #8a7040; }
+
+  .q-meta { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: baseline; -ms-flex-align: baseline; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .q-num {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: #8a8fa0;
+    background: #eaebf0;
+    border: 1px solid rgba(138,143,160,0.3);
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+  }
+  .q-text { font-size: 14px; font-weight: 400; color: #2c2a28; line-height: 1.5; }
+  .q-hint {
+    font-size: 12px;
+    color: #7a7570;
+    line-height: 1.7;
+    margin-top: 6px;
+    margin-bottom: 14px;
+    border-left: 2px solid rgba(90,138,106,0.3);
+    padding-left: 10px;
+  }
+  .q-hint strong {
+    color: #b0ada8;
+    font-weight: 400;
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 10px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  /* ── RADIO BUTTONS ── */
+  .radio-row { display: -webkit-box; display: -ms-flexbox; display: flex; gap: 8px; margin-bottom: 12px; -ms-flex-wrap: wrap; flex-wrap: wrap; }
+  .radio-btn {
+    cursor: pointer;
+    padding: 5px 16px;
+    font-size: 12px;
+    font-family: 'DM Mono', 'Courier New', monospace;
+    letter-spacing: .06em;
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: 100px;
+    color: #7a7570;
+    background: transparent;
+    -webkit-transition: all .15s;
+    transition: all .15s;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .radio-btn.sel-yes { background: #e8f2eb; border-color: rgba(74,122,90,0.35); color: #4a7a5a; }
+  .radio-btn.sel-no { background: #f5e8eb; border-color: rgba(160,74,90,0.35); color: #a04a5a; }
+  .radio-btn.sel-cant { background: #f5f0e0; border-color: rgba(138,112,64,0.35); color: #8a7040; }
+
+  /* ── NOTES TEXTAREA ── */
+  textarea {
+    width: 100%;
+    background: #f0eeed;
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: #2c2a28;
+    resize: vertical;
+    min-height: 52px;
+    outline: none;
+    -webkit-transition: border-color .2s;
+    transition: border-color .2s;
+    line-height: 1.6;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  textarea:focus { border-color: #5a8a6a; }
+  textarea::-webkit-input-placeholder { color: #b0ada8; }
+  textarea::-moz-placeholder { color: #b0ada8; }
+  textarea:-ms-input-placeholder { color: #b0ada8; }
+  textarea::placeholder { color: #b0ada8; }
+
+  /* ── BUTTONS ── */
+  .action-area { display: -webkit-box; display: -ms-flexbox; display: flex; gap: 10px; margin-top: 2.5rem; -ms-flex-wrap: wrap; flex-wrap: wrap; }
+  .btn {
+    padding: 9px 22px;
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 12px;
+    letter-spacing: .08em;
+    border: 1px solid rgba(0,0,0,0.12);
+    border-radius: 8px;
+    background: transparent;
+    color: #7a7570;
+    cursor: pointer;
+    -webkit-transition: all .15s;
+    transition: all .15s;
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-primary { background: #5a8a6a; border-color: #5a8a6a; color: #ffffff; }
+
+  /* ── SUMMARY ── */
+  #summary-view { display: none; }
+  .stat-row { display: -webkit-box; display: -ms-flexbox; display: flex; gap: 12px; margin-bottom: 2rem; }
+  .stat-card {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 14px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+  .stat-val { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-size: 2.5rem; font-weight: 300; line-height: 1; margin-bottom: 6px; }
+  .stat-val.yes { color: #4a7a5a; }
+  .stat-val.no { color: #a04a5a; }
+  .stat-val.cant { color: #8a7040; }
+  .stat-lbl { font-family: 'DM Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #7a7570; }
+
+  .sum-wrap { background: #ffffff; border: 1px solid rgba(0,0,0,0.07); border-radius: 14px; overflow: hidden; margin-bottom: 2rem; }
+  .sum-wrap-head { padding: 1rem 1.4rem; border-bottom: 1px solid rgba(0,0,0,0.07); background: #f0eeed; }
+  .sum-wrap-head h3 { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 300; font-size: 15px; font-style: italic; color: #7a7570; }
+  .sum-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .sum-table th { text-align: left; padding: 8px 12px; font-family: 'DM Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #b0ada8; border-bottom: 1px solid rgba(0,0,0,0.07); background: #f0eeed; }
+  .sum-table td { padding: 10px 12px; border-bottom: 1px solid rgba(0,0,0,0.07); color: #2c2a28; vertical-align: top; line-height: 1.5; }
+  .sum-table tr:last-child td { border-bottom: none; }
+
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 100px; font-family: 'DM Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: .06em; white-space: nowrap; border: 1px solid transparent; }
+  .badge-yes { background: #e8f2eb; border-color: rgba(74,122,90,0.35); color: #4a7a5a; }
+  .badge-no { background: #f5e8eb; border-color: rgba(160,74,90,0.35); color: #a04a5a; }
+  .badge-cant { background: #f5f0e0; border-color: rgba(138,112,64,0.35); color: #8a7040; }
+  .badge-na { background: #f0eeed; border-color: rgba(0,0,0,0.12); color: #b0ada8; }
+
+  .print-note { font-size: 11px; color: #b0ada8; text-align: center; margin-top: 1rem; font-family: 'DM Mono', 'Courier New', monospace; letter-spacing: .06em; }
+
+  @media screen and (max-width: 600px) {
+    .meta-grid .field-wrap { -webkit-box-flex: 1; -ms-flex: 1 1 100%; flex: 1 1 100%; }
+    .stat-val { font-size: 1.8rem; }
+    .hero h1 { font-size: 1.1rem; }
+  }
+  @media print {
+    body { background: white; }
+    .progress-wrap, .action-area { display: none !important; }
+    #summary-view { display: block !important; }
+    #form-view { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">CASP &middot; Critical Appraisal Skills Programme &middot; 2024</div>
+  <h1>Safety concerns associated with high-dose continuous infusion of cefepime among critically ill patients with mild renal impairment to augmented renal clearance at a level 1 trauma center: <em>CEFTOX study</em></h1>
+  <div class="hero-sub">Cohort Study Appraisal Checklist</div>
+  <div class="hero-creator">Created by Raghad Almahlawi, Pharm.D &mdash; Clinical Pharmacy Resident</div>
+  <p>Never make assumptions about what the researchers have done. If it is not possible to tell, use &ldquo;Can&rsquo;t tell.&rdquo;</p>
+</div>
+
+<div class="container">
+
+  <div class="meta-section">
+    <h2>Study details</h2>
+    <div class="meta-grid">
+      <div class="field-wrap full">
+        <span class="field-label">Paper title</span>
+        <input type="text" id="paper-title" value="Safety concerns associated with high-dose continuous infusion of cefepime among critically ill patients with mild renal impairment to augmented renal clearance at a level 1 trauma center: CEFTOX study">
+      </div>
+      <div class="field-wrap">
+        <span class="field-label">Author(s)</span>
+        <input type="text" id="author" value="Myriam Lamamri, Charlotte Rutman, Anais Codorniu, Mathilde Holleville, St&eacute;phanie Sigaut, Emmanuel Weiss, Caroline Jeantrelle">
+      </div>
+      <div class="field-wrap">
+        <span class="field-label">Web link / DOI</span>
+        <input type="text" id="weblink" placeholder="https://doi.org/&hellip;">
+      </div>
+      <div class="field-wrap">
+        <span class="field-label">Reviewer name</span>
+        <input type="text" id="reviewer" value="Raghad Almahlawi, Pharm.D &mdash; Clinical Pharmacy Resident">
+      </div>
+      <div class="field-wrap">
+        <span class="field-label">Appraisal date</span>
+        <input type="date" id="appraisal-date">
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <span class="progress-label">Progress</span>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+    <span class="progress-count" id="progress-count">0 / 14</span>
+  </div>
+
+  <div id="form-view"></div>
+
+  <div id="summary-view">
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-val yes" id="count-yes">0</div><div class="stat-lbl">Yes</div></div>
+      <div class="stat-card"><div class="stat-val no" id="count-no">0</div><div class="stat-lbl">No</div></div>
+      <div class="stat-card"><div class="stat-val cant" id="count-cant">0</div><div class="stat-lbl">Can't tell</div></div>
+    </div>
+    <div class="sum-wrap">
+      <div class="sum-wrap-head"><h3>Question-by-question responses</h3></div>
+      <table class="sum-table">
+        <thead><tr><th>#</th><th>Question</th><th>Response</th><th>Notes</th></tr></thead>
+        <tbody id="sum-tbody"></tbody>
+      </table>
+    </div>
+    <div class="action-area">
+      <button class="btn" id="btn-edit">&#8592; Edit responses</button>
+      <button class="btn btn-primary" id="btn-copy">Copy to clipboard</button>
+      <button class="btn" id="btn-print">Print / save PDF</button>
+    </div>
+    <p class="print-note">Tip: Use your browser's Print &rarr; Save as PDF to export a clean copy</p>
+  </div>
+
+</div>
+
+<script>
+var questions = [
+  {num:"1",sectionTitle:"Section A \u2014 Are the results valid?",text:"Did the study address a clearly focused issue?",hint:"<strong>Consider:</strong> population studied \u00b7 risk factors studied \u00b7 whether the study aimed to detect a beneficial or harmful effect \u00b7 outcomes considered"},
+  {num:"2",sectionTitle:null,text:"Was the cohort recruited in an acceptable way?",hint:"<strong>Consider:</strong> selection bias compromising generalisability \u00b7 whether the cohort was representative of a defined population \u00b7 something special about the cohort \u00b7 whether everybody who should have been included was"},
+  {num:"3",sectionTitle:null,text:"Was the exposure accurately measured to minimise bias?",hint:"<strong>Consider:</strong> subjective vs objective measurements \u00b7 whether measures have been validated \u00b7 all subjects classified into exposure groups using the same procedure"},
+  {num:"4",sectionTitle:null,text:"Was the outcome accurately measured to minimise bias?",hint:"<strong>Consider:</strong> subjective vs objective measurements \u00b7 validated measures \u00b7 reliable system for detecting all cases \u00b7 similar measurement methods across groups \u00b7 blinding"},
+  {num:"5a",sectionTitle:null,text:"Have the authors identified all important confounding factors?",hint:"<strong>Consider:</strong> list important confounders, including any the authors may have missed"},
+  {num:"5b",sectionTitle:null,text:"Have they taken account of confounding factors in the design and/or analysis?",hint:"<strong>Consider:</strong> restriction in design \u00b7 modelling, stratified, regression, or sensitivity analysis to correct for confounders"},
+  {num:"6a",sectionTitle:null,text:"Was the follow-up of subjects complete enough?",hint:"<strong>Consider:</strong> persons lost to follow-up may have different outcomes \u00b7 in open/dynamic cohorts, anything special about those leaving or entering"},
+  {num:"6b",sectionTitle:null,text:"Was the follow-up of subjects long enough?",hint:"<strong>Consider:</strong> good or bad effects should have had long enough to reveal themselves"},
+  {num:"7",sectionTitle:"Section B \u2014 What are the results?",text:"What are the results of this study?",hint:"<strong>Consider:</strong> bottom-line results \u00b7 rate or proportion reported between exposed/unexposed \u00b7 strength of association (RR) \u00b7 absolute risk reduction (ARR)"},
+  {num:"8",sectionTitle:null,text:"How precise are the results?",hint:"<strong>Consider:</strong> range of confidence intervals, if given"},
+  {num:"9",sectionTitle:null,text:"Do you believe the results?",hint:"<strong>Consider:</strong> big effects hard to ignore \u00b7 bias, chance, or confounding \u00b7 Bradford Hill criteria (time sequence, dose-response gradient, biological plausibility, consistency)"},
+  {num:"10",sectionTitle:"Section C \u2014 Will the results help locally?",text:"Can the results be applied to the local population?",hint:"<strong>Consider:</strong> whether a cohort study is the appropriate method \u00b7 subjects sufficiently different from your population \u00b7 local setting differences \u00b7 quantifying local benefits and harms"},
+  {num:"11",sectionTitle:null,text:"Do the results of this study fit with other available evidence?",hint:"<strong>Consider:</strong> consistency with existing literature"},
+  {num:"12",sectionTitle:null,text:"What are the implications of this study for practice?",hint:"<strong>Consider:</strong> one observational study rarely provides sufficient evidence to recommend practice change \u00b7 recommendations always stronger when supported by other evidence"}
+];
+
+var state = {};
+for (var i = 0; i < questions.length; i++) {
+  state[questions[i].num] = {val: null, notes: ""};
+}
+
+var formView = document.getElementById("form-view");
+
+for (var i = 0; i < questions.length; i++) {
+  var q = questions[i];
+  if (q.sectionTitle) {
+    var parts = q.sectionTitle.split(" \u2014 ");
+    var d = document.createElement("div");
+    d.className = "section-divider";
+    d.innerHTML = '<span class="sec-label">' + parts[0] + '</span><span class="sec-title">' + parts[1] + '</span>';
+    formView.appendChild(d);
+  }
+  var card = document.createElement("div");
+  card.className = "q-card";
+  card.id = "card-" + q.num;
+  card.innerHTML =
+    '<div class="q-meta"><span class="q-num">Q ' + q.num + '</span><span class="q-text">' + q.text + '</span></div>' +
+    '<div class="q-hint">' + q.hint + '</div>' +
+    '<div class="radio-row">' +
+      '<div class="radio-btn" data-q="' + q.num + '" data-val="Yes">Yes</div>' +
+      '<div class="radio-btn" data-q="' + q.num + '" data-val="No">No</div>' +
+      '<div class="radio-btn" data-q="' + q.num + '" data-val="Cant">Can\'t tell</div>' +
+    '</div>' +
+    '<textarea data-q="' + q.num + '" placeholder="Notes / observations (optional)\u2026"></textarea>';
+  formView.appendChild(card);
+}
+
+var ad = document.createElement("div");
+ad.className = "action-area";
+ad.innerHTML = '<button class="btn btn-primary" id="btn-summary">View summary \u2192</button>';
+formView.appendChild(ad);
+
+var radioBtns = document.querySelectorAll(".radio-btn");
+for (var i = 0; i < radioBtns.length; i++) {
+  (function(btn) {
+    btn.addEventListener("click", function() {
+      var q = btn.getAttribute("data-q");
+      var val = btn.getAttribute("data-val");
+      state[q].val = val;
+      var siblings = document.querySelectorAll('.radio-btn[data-q="' + q + '"]');
+      for (var j = 0; j < siblings.length; j++) {
+        siblings[j].classList.remove("sel-yes","sel-no","sel-cant");
+      }
+      btn.classList.add(val === "Yes" ? "sel-yes" : val === "No" ? "sel-no" : "sel-cant");
+      var card = document.getElementById("card-" + q);
+      card.classList.remove("answered-yes","answered-no","answered-cant");
+      card.classList.add(val === "Yes" ? "answered-yes" : val === "No" ? "answered-no" : "answered-cant");
+      updateProgress();
+    });
+  })(radioBtns[i]);
+}
+
+var textareas = document.querySelectorAll("textarea[data-q]");
+for (var i = 0; i < textareas.length; i++) {
+  (function(ta) {
+    ta.addEventListener("input", function() {
+      state[ta.getAttribute("data-q")].notes = ta.value;
+    });
+  })(textareas[i]);
+}
+
+function updateProgress() {
+  var answered = 0;
+  for (var i = 0; i < questions.length; i++) {
+    if (state[questions[i].num].val !== null) answered++;
+  }
+  var pct = (answered / questions.length * 100);
+  document.getElementById("progress-fill").style.width = pct + "%";
+  document.getElementById("progress-count").textContent = answered + " / " + questions.length;
+}
+
+function showSummary() {
+  var yes = 0, no = 0, cant = 0;
+  for (var i = 0; i < questions.length; i++) {
+    var v = state[questions[i].num].val;
+    if (v === "Yes") yes++;
+    else if (v === "No") no++;
+    else if (v === "Cant") cant++;
+  }
+  document.getElementById("count-yes").textContent = yes;
+  document.getElementById("count-no").textContent = no;
+  document.getElementById("count-cant").textContent = cant;
+  var tbody = document.getElementById("sum-tbody");
+  tbody.innerHTML = "";
+  for (var i = 0; i < questions.length; i++) {
+    var q = questions[i];
+    var v = state[q.num].val;
+    var cls = v === "Yes" ? "badge-yes" : v === "No" ? "badge-no" : v === "Cant" ? "badge-cant" : "badge-na";
+    var label = v === "Cant" ? "Can't tell" : (v || "\u2014");
+    var tr = document.createElement("tr");
+    tr.innerHTML =
+      '<td style="font-family:\'DM Mono\',monospace;color:#b0ada8;font-size:11px;white-space:nowrap">' + q.num + '</td>' +
+      '<td>' + q.text + '</td>' +
+      '<td><span class="badge ' + cls + '">' + label + '</span></td>' +
+      '<td style="color:#7a7570;font-size:12px">' + (state[q.num].notes || "") + '</td>';
+    tbody.appendChild(tr);
+  }
+  document.getElementById("form-view").style.display = "none";
+  document.getElementById("summary-view").style.display = "block";
+  window.scrollTo(0, 0);
+}
+
+function showForm() {
+  document.getElementById("form-view").style.display = "block";
+  document.getElementById("summary-view").style.display = "none";
+  window.scrollTo(0, 0);
+}
+
+function copySummary() {
+  var rev = document.getElementById("reviewer").value || "\u2014";
+  var title = document.getElementById("paper-title").value || "\u2014";
+  var author = document.getElementById("author").value || "\u2014";
+  var date = document.getElementById("appraisal-date").value || "\u2014";
+  var lines = [
+    "CASP COHORT STUDY APPRAISAL",
+    "============================",
+    "Reviewer:  " + rev,
+    "Paper:     " + title,
+    "Author(s): " + author,
+    "Date:      " + date,
+    ""
+  ];
+  for (var i = 0; i < questions.length; i++) {
+    var q = questions[i];
+    var v = state[q.num].val;
+    var label = v === "Cant" ? "Can't tell" : (v || "\u2014");
+    lines.push("Q" + q.num + ": " + q.text);
+    lines.push("Response: " + label);
+    if (state[q.num].notes) lines.push("Notes: " + state[q.num].notes);
+    lines.push("");
+  }
+  var text = lines.join("\n");
+  var btn = document.getElementById("btn-copy");
+  var orig = btn.textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = "Copied \u2713";
+      setTimeout(function() { btn.textContent = orig; }, 2000);
+    }).catch(function() { fallbackCopy(text, btn, orig); });
+  } else {
+    fallbackCopy(text, btn, orig);
+  }
+}
+
+function fallbackCopy(text, btn, orig) {
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    document.execCommand("copy");
+    btn.textContent = "Copied \u2713";
+    setTimeout(function() { btn.textContent = orig; }, 2000);
+  } catch(e) {
+    alert("Copy failed \u2014 please select and copy manually.");
+  }
+  document.body.removeChild(ta);
+}
+
+document.getElementById("btn-summary") && document.getElementById("btn-summary").addEventListener("click", showSummary);
+document.getElementById("btn-edit") && document.getElementById("btn-edit").addEventListener("click", showForm);
+document.getElementById("btn-copy") && document.getElementById("btn-copy").addEventListener("click", copySummary);
+document.getElementById("btn-print") && document.getElementById("btn-print").addEventListener("click", function() { window.print(); });
+</script>
+</body>
+</html>
